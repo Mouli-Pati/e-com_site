@@ -1,0 +1,19 @@
+body {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 0.5rem;
+}
+.card {
+	background-color: white;
+	border: none;
+	box-shadow: 0px 0px 4px lightgray;
+	padding: 10px;
+}
+.card-body {
+	height: 80%;
+}
+.card-body h6 {
+	font-weight: 700;
+}
+.cart-text {
+	text-decoration: none;
+}

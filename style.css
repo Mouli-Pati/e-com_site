@@ -1,0 +1,247 @@
+body {
+	margin: 0;
+	padding: 0;
+	background-color: beige;
+	font-family: sans-serif;
+}
+nav {
+	background-color: black;
+	color: white;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0, 16px;
+}
+.nav-links ul {
+	display: flex;
+	gap: 24px;
+	list-style: none;
+	margin-right: 20px;
+}
+.nav-links ul li a {
+	color: white;
+	text-decoration: none;
+	font-size: 18px;
+}
+.logo-container {
+	width: 50px;
+	height: 50px;
+	padding: 10px;
+}
+img {
+	width: 100%;
+	border-radius: 15px;
+}
+/* section {
+  height: 300px;
+  background-color: lightgray;
+} */
+section {
+	/* height: 300px; */ /* Remove this line */
+	background-color: lightgray;
+	padding: 30px 0; /* Add some vertical padding */
+	margin-bottom: 40px;
+}
+.hero {
+	text-align: center;
+	padding: 50px;
+	background-color: #ff6347;
+}
+.container {
+	width: 50%;
+	margin: auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 10px;
+	align-items: center;
+}
+.banner h1 {
+	color: white;
+	text-align: center;
+	animation: flash 1s ease-in;
+}
+
+.hero p {
+	font-size: 1em;
+	color: white;
+	animation: flash 1s ease-in;
+}
+.hero-container button {
+	background-color: #333;
+	color: white;
+	border: none;
+	padding: 10px 20px;
+	font-size: 16px;
+	cursor: pointer;
+	outline: none;
+	border-radius: 10px;
+}
+.shop-btn {
+	background-color: #333;
+	color: white;
+	border: none;
+	padding: 10px 20px;
+	font-size: 16px;
+	cursor: pointer;
+	outline: none;
+	border-radius: 10px;
+	transition: all 0.2s ease;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.shop-btn a {
+	color: white;
+	text-decoration: none;
+}
+.shop-btn:hover {
+	background-color: orangered;
+}
+.offer-div {
+	background-color: rgba(0, 0, 0, 0.5);
+	font-size: 18px;
+	color: white;
+	padding: 0px 8px;
+	border-radius: 8px;
+	animation: flash 1s ease-in;
+}
+@keyframes flash {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+.categories,
+.products,
+.testimonial {
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(4, auto);
+	justify-content: center;
+	gap: 10px;
+}
+
+#featured-products {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr); /* 5 equal columns */
+	gap: 10px;
+}
+.card {
+	width: 200px;
+	max-height: 300px;
+	overflow: hidden;
+
+	background-color: white;
+	box-shadow: 1px 1px 1px black;
+	border-radius: 8px;
+	transition: transform 0.3s ease-in;
+	cursor: pointer;
+	padding: 10px;
+}
+.card :hover {
+	transform: scale(1.05);
+}
+.card div {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	color: black;
+	padding: 10px;
+	font-size: 14px;
+}
+
+.card div img {
+	width: 100%;
+	height: 180px;
+	object-fit: contain;
+	margin-bottom: 10px;
+	border-radius: 8px;
+	animation: fadeIn 0.5s ease-in-out forwards;
+}
+
+.card div h3 {
+	font-size: 14px;
+	margin: 10px 0px;
+	font-weight: 600;
+	height: 25%;
+}
+.card div p {
+	font-size: 12px;
+	color: #333;
+}
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translate(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translate(0);
+	}
+}
+.card div p {
+	font-weight: bold;
+}
+.testimonials {
+	background-color: #333;
+	color: beige;
+	padding: 10px;
+	gap: 16px;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+.testimony {
+	width: 250px;
+	background-color: #444;
+	color: white;
+	overflow: hidden;
+	white-space: normal;
+	border-radius: 8px; /* Add this line */
+}
+.testimony h4 {
+	word-break: break-word; /* ensures long words wrap */
+}
+.testimonial {
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+	justify-content: center;
+	gap: 10px;
+}
+.testimony div {
+	color: white;
+	width: 100%;
+}
+.testimony div p {
+	color: #ff6347;
+}
+.comparison-table {
+	border: 2px solid #ff6347;
+	border-collapse: collapse;
+	text-align: center;
+}
+thead {
+	background-color: #ff6347;
+	color: white;
+	font-size: 0.8em;
+}
+.comparison-table th {
+	padding: 0.8em;
+}
+.comparison-table td {
+	font-size: 0.7em;
+	padding: 0.8em;
+	text-align: center;
+	color: #333;
+}
+.comparison-table th,
+.comparison-table td {
+	border: 1px solid rgb(221, 221, 221);
+}

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+			integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+			crossorigin="anonymous"
+		/>
+		<link rel="stylesheet" href="./product-page.css" />
+		<title>Product page</title>
+	</head>
+
+	<body class="bg-light">
+		<div class="container">
+			<h2 class="m-3 text-center">E-commerce product page</h2>
+			<button class="btn btn-primary mb-3"
+				><a href="./cart.html" class="text-white text-decoration-none"
+					>Cart</a
+				></button
+			>
+       <div class="d-flex gap-2 mb-4">
+				<input type="text"   id="search-input" class="form-control"
+				placeholder="search for products..."/>
+				<select id="price-range" class="form-control w-25">
+					<option value="">Select Price</option>
+
+					<option value="0-50">Under $50</option>
+					<option value="51-100">$50 - $100</option>
+					<option value="101-200">$101 - $200</option>
+					<option value="201-300">$201 - $300</option>
+					<option value="300-500">$300 - $500</option>
+					<option value="500-1000">$500 - $1000</option>
+
+				</select>
+			</div>
+
+			<div id="product-list" class="row">
+				<!-- products will come here -->
+				<!-- <div class="card">
+        <div>
+            <img src={product.image} alt="product-img"/>
+            <div>
+                <h3>{product.id}</h3>
+                <p>{product.title}</p>
+                <p>{product-price}</p>
+                <p>{product.description}</p>
+                <p>{product.category}</p>
+                <button class="add-to-cart-btn"><a href="#">Add to cart</a></button>
+            </div>
+        </div> -->
+			</div>
+
+			<div id="no-products" class="text-center fs-2 m-3">
+
+			</div>
+		</div>
+
+		<script src="./products.js"></script>
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+     window.products=products;
+
+	// class base approach
+// class Product{
+// 	constructor(title,description,image,price){
+// 		this.title=title;
+// 		this.description=description;
+// 		this.image=image;
+// 		this.price= price;
+// 	}
+// 	display(){
+// 		return `<div class="col-lg-3 col-md-4 col-sm-6 mb-4"><div class="card h-100">
+//         <img  class="card-img-top" src=${this.image} alt="product-img"/>
+//             <div class="card-body">
+//                 <h4>${this.id}</h4>
+//                 <h6 class="card-title">${this.title}</h6>
+//                 <p class="card-text">${this.price}</p>
+//                 <p class="card-text">${this.description}</p>
+//                 <p>${this.category}</p>
+//                 <p>${this.rating.rate}</p>
+//                 <p>${this.rating.count}</p>                
+//                  </div>
+//                  <div class="d-flex gap-2">
+//                     <input type="number" value="1" min="1" class="quantity-input w-25"/>
+                    
+//              <button class="btn btn-primary add-to-cart text-white caert-text" data-product='${this.id}'>Add to cart</button> 
+//              </div>
+// 			 </div>   
+//      </div>`;
+// 	}
+// }
+
+// class DiscountedProducts extends Products{
+// 	constructor(discount,title,description,image,price){
+// 		super(title,description,image,price)
+// 		this.discount=discount
+// 	}
+// 	display(){
+// 		const discountedPrice =this.price-(this.discount *this.price)/100
+// 		return `<div class="col-lg-3 col-md-4 col-sm-6 mb-4"><div class="card h-100">
+//         <img  class="card-img-top" src=${this.image} alt="product-img"/>
+//             <div class="card-body">
+//                 <h4>${this.id}</h4>
+//                 <h6 class="card-title">${this.title}</h6>
+//                 <p class="card-text">${discountedPrice.toFixed(2)}</p>
+// 				<span class="badge badge-secondary">${this.discount}% OFF</span>
+//                 <p class="card-text">${this.description}</p>
+//                 <p>${this.category}</p>
+//                 <p>${this.rating.rate}</p>
+//                 <p>${this.rating.count}</p>  
+
+//                  </div>
+//                  <div class="d-flex gap-2">
+//                     <input type="number" value="1" min="1" class="quantity-input w-25"/>
+                    
+//              <button class="btn btn-primary add-to-cart text-white caert-text" data-product='${this.id}'>Add to cart</button> 
+//              </div>
+// 			 </div>   
+//      </div>`;
+// 	}
+// }
+
+// function displayProducts(products){
+// 				const productList = document.getElementById("product-list");
+
+// 				productList.innerHTML="";
+// 				for (product of products) {
+// 	// 				const card = document.createElement("div");
+// 	// 				card.classList.add("col-lg-3", "col-md-4", "col-sm-6", "mb-4");
+// 	// 				card.innerHTML = `<div class="card h-100">
+//     //     <img  class="card-img-top" src=${product.image} alt="product-img"/>
+//     //         <div class="card-body">
+//     //             <h4>${product.id}</h4>
+//     //             <h6 class="card-title">${product.title}</h6>
+//     //             <p class="card-text">${product.price}</p>
+//     //             <p class="card-text">${product.description}</p>
+//     //             <p>${product.category}</p>
+//     //             <p>${product.rating.rate}</p>
+//     //             <p>${product.rating.count}</p>                
+//     //              </div>
+//     //              <div class="d-flex gap-2">
+//     //                 <input type="number" value="1" min="1" class="quantity-input w-25"/>
+                    
+//     //          <button class="btn btn-primary add-to-cart text-white caert-text" data-product='${product.id}'>Add to cart</button> 
+//     //          </div>   
+//     //  </div>`;
+
+// 	let card= new Product(product.title,product.description,product.image,product.price)
+
+// 	let discountProducts=new DiscountedProducts(10,
+// 		product.title,
+// 		product.description,
+// 		product.image,
+// 		product.price
+// 	);
+
+// 					productList.innerHTML+=discountProducts.display();
+// 	}
+
+
+//
+
+function displayProducts(products){
+				const productList = document.getElementById("product-list");
+
+				productList.innerHTML="";
+				for (product of products) {
+					const card = document.createElement("div");
+					card.classList.add("col-lg-3", "col-md-4", "col-sm-6", "mb-4");
+					card.innerHTML = `<div class="card h-100">
+        <img  class="card-img-top" src=${product.image} alt="product-img"/>
+            <div class="card-body">
+                <h4>${product.id}</h4>
+                <h6 class="card-title">${product.title}</h6>
+                <p class="card-text">${product.price}</p>
+                <p class="card-text">${product.description}</p>
+                <p>${product.category}</p>
+                <p>${product.rating.rate}</p>
+                <p>${product.rating.count}</p>                
+                 </div>
+                 <div class="d-flex gap-2">
+                    <input type="number" value="1" min="1" class="quantity-input w-25"/>
+                    
+             <button class="btn btn-primary add-to-cart text-white caert-text" data-product='${product.id}'>Add to cart</button> 
+             </div>   
+     </div>`;
+					productList.appendChild(card);
+	}
+
+				document.querySelectorAll(".add-to-cart").forEach((button) => {
+					button.addEventListener("click", (event) => {
+						const productId = event.target.getAttribute("data-product");
+
+						const quantity = button.previousElementSibling.value;
+						console.log(button.previousElementSibling);
+						console.log(button.previousElementSibling.getAttribute("value"));
+						console.log(`Product: ${productId}, Quantity: ${quantity}`);
+						const productDetails = products.find((p) => p.id == productId);
+						if (productDetails) {
+							addToCart(productDetails, quantity);
+						}
+					});
+				});
+				function addToCart(product, quantity) {
+					console.log(product);
+					let cart = JSON.parse(localStorage.getItem("cart")) || [];
+					let existingProduct = cart.find((item) => item.id === product.id);
+					if (existingProduct) {
+						existingProduct.quantity += quantity;
+					} else {
+						product.quantity = quantity;
+						// cart.push({name:product.name,price:product.price,quantity:quantity});
+						cart.push(product);
+					}
+					localStorage.setItem("cart", JSON.stringify(cart));
+					console.log(localStorage.getItem("cart"));
+					alert(`${product.title} added to cart!`);
+				}
+			}
+
+function handleSearch(searchText){
+	console.log(searchText,"text");
+	const filteredItems =window.products.filter((product)=>
+	product.title.toLowerCase().includes(searchText
+.toLowerCase())|| product.description.toLowerCase().includes(searchText
+.toLowerCase()));
+
+displayProducts(filteredItems)
+	if(!filteredItems.length){
+document.getElementById("no-products").textContent="No products found !!";
+	}
+};
+function debounce(func,delay){
+	let timerId;
+	console.log(func,"func");
+	return function(...args){
+		console.log(args,"args");
+		clearTimeout(timerId);
+		timerId=setTimeout(()=>{
+			console.log(this,"this");
+			func.apply(this,args);
+},delay);
+	};
+}
+
+// let obj={name:"riya",
+// 	printName:function(){
+// 		console.log(this.name);
+// 	},
+// }
+// let obj2={name:"jiya"};
+// function printName(){
+// 	console.log(this.name);
+// }
+// printName.call(obj2)
+
+const searchInput = document.getElementById("search-input")
+searchInput.addEventListener("input",debounce(function(){
+	handleSearch(searchInput.value)
+},300)
+);
+function applyFilter(){
+	const searchInputValue = document.getElementById("search-input").value.toLowerCase();
+
+	let min=0;
+	let max=Infinity;
+	const priceRange= document.getElementById("price-range").value;
+if(priceRange){
+[min,max]=priceRange.split("-").map((a)=>Number(a));
+console.log(min,max,"prices");
+}
+const filteredItems=window.products	.filter((product)=>{
+		const isTitleMatch=product.title.toLowerCase().includes(searchInputValue)
+
+		const isDescMatch=product.description.toLowerCase().includes(searchInputValue)
+
+		const isPriceMatch=product.price>=min && product.price<=max
+
+		return(isTitleMatch || isDescMatch)&& isPriceMatch
+})
+	displayProducts(filteredItems);
+	if(!filteredItems.length){
+document.getElementById("no-products").textContent="No products found !!";
+	}
+}
+const priceRange= document.getElementById("price-range")
+priceRange.addEventListener("change",applyFilter)
+
+displayProducts(window.products)
+});
+		</script>
+	</body>
+</html>
+
+
+
+
+
+
+
